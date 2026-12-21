@@ -4,10 +4,10 @@
 # (no third-party fonts, scripts or styles).
 
 [project]
-site_name = "Open Image Cloud docs"
+site_name = "Open Images Cloud docs"
 site_url = "https://openimages.cloud/docs/"
-site_description = "Documentation of Open Image Cloud: signed, boot-tested qcow2 cloud images for OpenStack and Proxmox VE."
-site_author = "Open Image Cloud"
+site_description = "Documentation of Open Images Cloud: signed, boot-tested qcow2 cloud images for OpenStack and Proxmox VE."
+site_author = "Open Images Cloud"
 copyright = "Documentation licensed under CC-BY-4.0"
 
 repo_url = "https://github.com/open-img-cloud/docs"
@@ -89,7 +89,7 @@ toggle.name = "Switch to system preference"
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
 link = "https://github.com/open-img-cloud"
-name = "Open Image Cloud on GitHub"
+name = "Open Images Cloud on GitHub"
 
 [[project.extra.social]]
 icon = "lucide/globe"

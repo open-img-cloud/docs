@@ -1,6 +1,6 @@
-# Open Image Cloud documentation
+# Open Images Cloud documentation
 
-Open Image Cloud ([openimages.cloud](https://openimages.cloud)) publishes **signed, tested
+Open Images Cloud ([openimages.cloud](https://openimages.cloud)) publishes **signed, tested
 qcow2 cloud images** for **OpenStack** and **Proxmox VE**, built in public CI from official
 upstream releases. This documentation is for users, contributors and maintainers.
 
