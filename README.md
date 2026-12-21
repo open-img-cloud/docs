@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<h1 align="center">Open Images Cloud documentation</h1>
+<h1 align="center">Open Images documentation</h1>
 
 <p align="center">
   <a href="https://github.com/open-img-cloud/docs/actions/workflows/build.yml"><img alt="Build" src="https://github.com/open-img-cloud/docs/actions/workflows/build.yml/badge.svg"></a>
@@ -21,7 +21,7 @@
   <a href="https://github.com/open-img-cloud/docs/issues">Report an issue</a>
 </p>
 
-Open Images Cloud ([openimages.cloud](https://openimages.cloud)) publishes **signed, tested
+Open Images ([openimages.cloud](https://openimages.cloud)) publishes **signed, tested
 qcow2 cloud images** for **OpenStack** and **Proxmox VE**, built in public CI from official
 upstream releases. This repository holds the project documentation for users, contributors and
 maintainers.
