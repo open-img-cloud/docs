@@ -165,8 +165,7 @@ the snippet file itself, and `/var/log/cloud-init.log` in the VM.
 
 ### Images without cloud-init
 
-NixOS, Flatcar, Talos Linux and OPNsense read their configuration differently (NixOS module,
-Ignition, Talos machine config, OPNsense first boot). The steps above still apply to download
+Flatcar, Talos Linux and OPNsense read their configuration differently (Ignition, Talos machine config, OPNsense first boot). The steps above still apply to download
 the image and create the VM; the README of each image repository explains how to configure it
 on Proxmox VE.
 

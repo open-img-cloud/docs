@@ -123,7 +123,7 @@ Give the VM at least the image's `min_ram` (index or image page). For a UEFI art
 
 The images read the Proxmox cloud-init drive: their cloud-init datasource list is
 `ConfigDrive, OpenStack, NoCloud, None` (see [image contract](image-contract.md)). Images that
-do not use cloud-init (NixOS, Flatcar, Talos, OPNsense) document their own metadata mechanism in
+do not use cloud-init (Flatcar, Talos, OPNsense) document their own metadata mechanism in
 their repository.
 
 The [Proxmox VE tutorial](proxmox.md) explains each step, then clones VMs from the template,
