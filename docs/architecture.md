@@ -63,8 +63,8 @@ Common to all engines, after the build:
 2. `cosign sign-blob` in keyless mode with GitHub OIDC (`id-token: write`), producing
    `<file>.bundle`.
 3. `MANIFEST.json` (provenance: commit, CI run, builder image and digest, upstream URL).
-4. **Publish** (`actions/publish-image`): upload to the image's bucket under `<version>/`, mirror
-   to `latest/` unless disabled, add `sha512`, `size`, `virtual_size`, `firmware`, `arch` to the
+4. **Publish** (`actions/publish-image`): upload to the image's bucket under `<version>/`, point
+   `latest/` to it with `latest.json` unless disabled, add `sha512`, `size`, `virtual_size`, `firmware`, `arch` to the
    manifest, write an `index.html` listing, rebuild `versions.json` at the bucket root.
 5. **Purge** the Cloudflare cache for the affected URLs (`actions/cf-purge`).
 6. **Validate** through the public CDN (`actions/validate-image`): manifest keys, cosign, sidecars,
@@ -104,8 +104,9 @@ warning, and the cosign signature of the result remains the downstream guarantee
 ## Storage
 
 One **public, versioned bucket per image** on Infomaniak Object Storage (Ceph S3, Switzerland),
-named after the image id. Paths: `<version>/<file>` and `latest/<file>` in the bucket, plus
-`versions.json` at the root. Buckets are created by hand at onboarding; `publish-image` does not
+named after the image id. Paths: `<version>/<file>` in the bucket, plus `versions.json` and
+`latest.json` at the root. `latest/` is not stored: `images-router` reads the version in
+`latest.json` and serves `latest/<file>` from `<version>/<file>`. Buckets are created by hand at onboarding; `publish-image` does not
 create them. The upload credentials (`OIC_S3_KEY_ID`, `OIC_S3_SECRET`) are organization secrets.
 
 ## images-router (CDN Worker)
@@ -123,7 +124,8 @@ A Cloudflare Worker on the route `images.openimages.cloud/*` (`images-router/src
   (dataset `oic_downloads`); `/_stats.json` serves the aggregates. CI User-Agents are excluded.
 - **Schedulers** (Cron Triggers): every day at 05:40 UTC the Worker dispatches the `watch.yml` of
   each repository listed in `SCHEDULED_WORKFLOWS` and the website `deploy.yml`; every Monday at
-  04:00 UTC it dispatches `.github`'s `catalog-audit.yml`. GitHub disables `schedule:` triggers
+  04:00 UTC it dispatches `.github`'s `catalog-audit.yml`, the `links.yml` of `docs` and the
+  website `upstream-snapshot.yml`. GitHub disables `schedule:` triggers
   of inactive public repositories after 60 days, `workflow_dispatch` is not affected; the
   repositories keep their own `schedule:` as a fallback.
 - **Catalog hook** (`src/hooks.js`): `POST /_hooks/catalog` accepts a GitHub Actions OIDC token

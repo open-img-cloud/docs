@@ -38,7 +38,7 @@ Service images (Octavia, Manila, Trove) follow a different contract: see
 - **Format:** sparse, compressed qcow2, `x86_64`. ARM64 is not published.
 
 Some images do not use cloud-init and reach the same outcome their own way (section D of the
-standards): NixOS (its own metadata fetcher), Flatcar Container Linux (Ignition and afterburn),
+standards): Flatcar Container Linux (Ignition and afterburn),
 Talos Linux (machine configuration through the Talos API, no SSH) and OPNsense (an
 openimages.cloud first-boot layer). They are tested with an adapted contract, see
 [other contracts](#other-contracts). Each image repository documents its own deviations at the
