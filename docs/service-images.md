@@ -115,9 +115,10 @@ its service injects, and `latest/` moves only if the checks pass:
 
 | Image | What the test checks |
 |---|---|
-| Octavia amphora | The agent answers over TLS on port 9443, refuses a client without certificate, reports its HAProxy version |
-| Manila service image | SSH key fetched from the metadata service, NFS export mounted, read and written, share added to the Samba registry |
-| Trove guest image | Key-only SSH, Docker runs a container, the guest agent mounts its volume and tries to reach the message queue |
+| Octavia amphora | The agent answers over TLS and refuses a client without certificate; a load balancer is created with a VIP, HTTP and TLS listeners; traffic reaches two members, and moves when one stops |
+| Manila service image | SSH key fetched from the metadata service; an NFS and a CIFS share are created, refused to a client without an access rule, then read and written by it |
+| Trove guest image | Key-only SSH, Docker runs a container; the guest agent creates a MySQL instance on request, and a client uses the database |
 
-None of them is tested with a full Octavia, Manila or Trove control plane. The checks are in the
+A small script stands in for the OpenStack service: it makes the same calls, for the duration of the
+test. None of them is tested with a full Octavia, Manila or Trove control plane. The checks are in the
 `test/` directory of each repository.
