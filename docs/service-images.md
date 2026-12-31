@@ -109,6 +109,15 @@ Note that `hw_rng_model=virtio` requires a flavor that allows it.
 
 ## Testing status
 
-None of the three has a runtime test yet (`runtime_smoke_login_user` is unset): the shared
-contract (cloud-init, hostname from metadata, disk growth, IPv6) does not describe how a service
-boots them. Dedicated checks are planned and described in the Manila and Trove READMEs.
+The shared runtime contract (cloud-init, hostname from metadata, disk growth, IPv6) does not
+describe how a service boots these images. Each release is instead booted in QEMU/KVM with what
+its service injects, and `latest/` moves only if the checks pass:
+
+| Image | What the test checks |
+|---|---|
+| Octavia amphora | The agent answers over TLS on port 9443, refuses a client without certificate, reports its HAProxy version |
+| Manila service image | SSH key fetched from the metadata service, NFS export mounted, read and written, share added to the Samba registry |
+| Trove guest image | Key-only SSH, Docker runs a container, the guest agent mounts its volume and tries to reach the message queue |
+
+None of them is tested with a full Octavia, Manila or Trove control plane. The checks are in the
+`test/` directory of each repository.
